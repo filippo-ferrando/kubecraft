@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   go:
-    runs-on: ubuntu-latest
+    runs-on: docker
     # Integration tests create one database per test on this instance.
     services:
       postgres:
@@ -69,7 +69,7 @@ jobs:
         run: go test -race -count=1 ./...
 
   web:
-    runs-on: ubuntu-latest
+    runs-on: docker
     defaults:
       run:
         working-directory: web
@@ -86,7 +86,7 @@ jobs:
       - run: npm run build
 
   chart:
-    runs-on: ubuntu-latest
+    runs-on: docker
     steps:
       - uses: actions/checkout@v7
 
@@ -97,7 +97,7 @@ jobs:
 
   # Builds the image without pushing, to catch Dockerfile breakage before a release.
   image:
-    runs-on: ubuntu-latest
+    runs-on: docker
     steps:
       - uses: actions/checkout@v7
 

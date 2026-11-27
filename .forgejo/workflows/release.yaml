@@ -17,7 +17,7 @@ env:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: docker
     services:
       postgres:
         image: postgres:17-alpine
@@ -68,7 +68,7 @@ jobs:
   # It is named <repo>-manager so its tags never collide with the chart, pushed as <owner>/kubecraft.
   image:
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: docker
     steps:
       - uses: actions/checkout@v7
 
@@ -114,7 +114,7 @@ jobs:
   # The chart gets the version of the tag; its default image is the one pushed above.
   chart:
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: docker
     steps:
       - uses: actions/checkout@v7
 
@@ -132,7 +132,7 @@ jobs:
 
   release:
     needs: [image, chart]
-    runs-on: ubuntu-latest
+    runs-on: docker
     steps:
       - uses: actions/checkout@v7
         with:
