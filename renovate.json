@@ -33,6 +33,26 @@
         "typescript"
       ],
       "allowedVersions": "<7"
+    },
+    {
+      "description": "upload-artifact v4+ needs GitHub's artifact backend, which Forgejo Actions doesn't provide",
+      "matchPackageNames": [
+        "actions/upload-artifact"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "download-artifact v4+ needs GitHub's artifact backend, which Forgejo Actions doesn't provide",
+      "matchPackageNames": [
+        "actions/download-artifact"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
     }
   ]
 }
