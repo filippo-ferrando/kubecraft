@@ -63,7 +63,7 @@ spec:
     spec:
       containers:
         - name: pg
-          image: postgres:17-alpine
+          image: postgres:19-alpine
           env:
             - {name: POSTGRES_PASSWORD, value: "pw/with+special=chars"}
             - {name: POSTGRES_USER, value: kubecraft}

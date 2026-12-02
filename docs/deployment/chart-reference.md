@@ -62,7 +62,7 @@ Chart: `charts/kubecraft`, published as `oci://git.internal.fferrando.cc/rdfilip
 | Value | Default | Notes |
 |---|---|---|
 | `mcRouter.enabled` | `true` | |
-| `mcRouter.image.tag` | `1.47.2` | |
+| `mcRouter.image.tag` | `1.57.2` | |
 | `mcRouter.service.type` | `LoadBalancer` | Or `NodePort` / `ClusterIP` |
 | `mcRouter.service.port`, `nodePort`, `loadBalancerIP`, `externalTrafficPolicy`, `annotations` | `25565`, ... | |
 | `mcRouter.autoScale.enabled` / `downAfter` | `true` / `15m` | Auto sleep; servers opt in |
@@ -75,7 +75,7 @@ Chart: `charts/kubecraft`, published as `oci://git.internal.fferrando.cc/rdfilip
 |---|---|---|
 | `playit.enabled` | `false` | Deploys the playit gateway and enables the Public server setting |
 | `playit.existingSecret`, `secretKey` | `""`, `SECRET_KEY` | Secret with the key of a self-managed agent, made by `hack/playit-claim.sh` |
-| `playit.image` | `ghcr.io/playit-cloud/playit-agent:1.0.8` | |
+| `playit.image` | `ghcr.io/playit-cloud/playit-agent:2.1.0` | |
 | `playit.firstPort` | `30001` | First local port given to new tunnels |
 | `playit.resources`, `playit.gateway.resources`, `playit.gateway.maxConnections` | small, `512` | |
 | `playit.apiURL` | `""` | Only for tests |

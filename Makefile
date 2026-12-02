@@ -35,7 +35,7 @@ e2e:
 testdb:
 	@docker inspect kubecraft-testpg >/dev/null 2>&1 || \
 		docker run -d --name kubecraft-testpg -e POSTGRES_USER=test -e POSTGRES_PASSWORD=test -e POSTGRES_DB=test \
-		-p $(TEST_DB_PORT):5432 postgres:17-alpine >/dev/null
+		-p $(TEST_DB_PORT):5432 postgres:19-alpine >/dev/null
 	@until docker exec kubecraft-testpg pg_isready -U test >/dev/null 2>&1; do sleep 1; done
 
 testdb-stop:

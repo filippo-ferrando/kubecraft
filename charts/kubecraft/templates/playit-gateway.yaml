@@ -90,8 +90,8 @@ spec:
             {{- toYaml .Values.playit.gateway.resources | nindent 12 }}
         - name: playit
           image: {{ .Values.playit.image }}
-          # The default socket path is not writable on a read-only root filesystem.
-          args: ["--socket-path", "/tmp/playitd.sock"]
+          # The default socket and cert paths are not writable on a read-only root filesystem.
+          args: ["--socket-path", "/tmp/playitd.sock", "--cert-dir", "/tmp/certs"]
           env:
             - name: SECRET_KEY
               valueFrom:
